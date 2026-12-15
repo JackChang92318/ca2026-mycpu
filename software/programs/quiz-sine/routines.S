@@ -15,15 +15,21 @@
     .globl quiz_f32_to_bf16
     .type quiz_f32_to_bf16, @function
 quiz_f32_to_bf16:               # a0 = the BF16 pattern of the binary32 pattern a0 (no NaN)
-    li      a0, 0
+    srli t0, a0, 16
+    andi t0, t0, 1
+    li t1, 0x7fff
+    add t1, t1, t0
+    add a0, a0, t1
+    srli a0, a0, 16
     ret
     .size quiz_f32_to_bf16, .-quiz_f32_to_bf16
 
     .globl quiz_fold
     .type quiz_fold, @function
 quiz_fold:                      # a0 = r (0 to Q), a1 = 1 when the sine of the angle a0 is negative
-    li      a0, 0
-    li      a1, 0
+    srli a1, a0, 11
+    andi a1, a1, 1
+    andi t0, a0, 0x7FF
     ret
     .size quiz_fold, .-quiz_fold
 
