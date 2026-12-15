@@ -1,0 +1,39 @@
+{
+ "schema": 2,
+ "student": "P76151068",
+ "email": "153204135+JackChang92318@users.noreply.github.com",
+ "head": "86d65367efb6840afeb3fe50a95d82fead6fac33",
+ "base": "cac8a96ce4a35c8754f85b6d3858fe428bfb78c3",
+ "upstream": "f6c3ecaace1e825b2f5c93c25f03b35ae5e1f594",
+ "files": [
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/CPU.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/DataBus.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/Execute.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/InstructionDecode.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/InstructionFetch.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/MemoryAccess.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/WriteBack.scala",
+  "software/programs/quiz-arith/routines.S",
+  "software/programs/quiz-sine/routines.S"
+ ],
+ "change_sha256": "273894854ec1c0e6cadf8477fedba62b4a3856bdc40de317f28c1b77b408d922",
+ "questions": [
+  {
+   "file": "1-single-cycle/src/main/scala/mycpu/singlecycle/MemoryAccess.scala",
+   "line": 73,
+   "exercise": "1.5",
+   "quote": "  io.misaligned   := (io.load || io.store) && (halfMisaligned || wordMisaligned)",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "This line checks whether a load or store address is misaligned. A halfword requires 2-byte alignment, and a word requires 4-byte alignment. The result matters in the same clock cycle as the memory request because the CPU must prevent a misaligned access. The io.access signal reads this value to determine whether memory access is allowed."
+  },
+  {
+   "file": "software/programs/quiz-arith/routines.S",
+   "line": 118,
+   "exercise": null,
+   "quote": "    slli a0, a0, 16",
+   "prompt": "What is this instruction for in your routine, and what would one call cost (more or fewer cycles, and why) without it?",
+   "answer": "This instruction shifts the remaining 16 bits to the most significant positions after counting the upper 16 zeros. Without it, the following checks would examine zeros that have already been counted, producing incorrect results. For example, with input 0x00008000, the routine would take more cycles on T1 because it executes additional add and shift instructions. The exact cycle difference depends on the input."
+  }
+ ],
+ "answered_at": "2026-12-15T23:14:00+0800"
+}
