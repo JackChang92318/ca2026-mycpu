@@ -30,19 +30,56 @@ quiz_fold:                      # a0 = r (0 to Q), a1 = 1 when the sine of the a
     srli a1, a0, 11
     andi a1, a1, 1
     andi t0, a0, 0x7FF
+    mv a0, t0
+    li t1, 1024
+    bgeu t1, t0, fold_end
+    li t1, 2048
+    sub a0, t1, t0
+fold_end:
     ret
     .size quiz_fold, .-quiz_fold
 
     .globl quiz_mulq15
     .type quiz_mulq15, @function
 quiz_mulq15:                    # a0 = (a0 * a1) >> 15, unsigned, the product below 2^32
-    li      a0, 0
+    addi t0, x0, 0
+mulu15_loop:
+    andi t1, a1, 1
+    beq t1, x0, mulu15_shift
+    add t0, t0, a0
+mulu15_shift:
+    slli a0, a0, 1
+    srli a1, a1, 1
+    bne a1, x0, mulu15_loop
+    srli a0, t0, 15
     ret
     .size quiz_mulq15, .-quiz_mulq15
 
     .globl quiz_sinq
     .type quiz_sinq, @function
 quiz_sinq:                      # a0 = P(x / Q) in Q15, x = a0 from 0 to Q
-    li      a0, 0
+    addi sp, sp, -16
+    sw ra, 0(sp)
+    sw s0, 4(sp)
+    sw s1, 8(sp)
+    slli s0, a0, 5
+    mv a0, s0
+    mv a1, s0
+    call quiz_mulq15
+    mv s1, a0
+    li a1, 2269
+    call quiz_mulq15
+    li t0, 20922
+    sub a0, t0, a0
+    mv a1, s1
+    call quiz_mulq15
+    li t0, 51421
+    sub a0, t0, a0
+    mv a1, s0
+    call quiz_mulq15
+    lw ra, 0(sp)
+    lw s0, 4(sp)
+    lw s1, 8(sp)
+    addi sp, sp, 16
     ret
     .size quiz_sinq, .-quiz_sinq
