@@ -22,7 +22,6 @@ mulu_shift:
     slli a0, a0, 1
     srli a1, a1, 1
     bne a1, x0, mulu_loop
-mulu_end:
     mv a0, t0
     ret
     .size quiz_mulu, .-quiz_mulu
