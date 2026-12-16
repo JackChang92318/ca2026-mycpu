@@ -1,0 +1,33 @@
+{
+ "schema": 2,
+ "student": "P76151068",
+ "email": "153204135+JackChang92318@users.noreply.github.com",
+ "head": "86b0412460ba7a3c8300f34ae408cbaa459f8fc8",
+ "base": "86d65367efb6840afeb3fe50a95d82fead6fac33",
+ "upstream": "f6c3ecaace1e825b2f5c93c25f03b35ae5e1f594",
+ "files": [
+  "software/programs/quiz-arith/routines.S",
+  "software/programs/quiz-nn/routines.S",
+  "software/programs/quiz-sine/routines.S"
+ ],
+ "change_sha256": "a23838f51eb63bf7acf05798f965eab6b8ab2624d022a4c14a12d788d47c0eb3",
+ "questions": [
+  {
+   "file": "software/programs/quiz-nn/routines.S",
+   "line": 87,
+   "exercise": null,
+   "quote": "    beq t1, t3, booth_shift",
+   "prompt": "Which registers does this instruction read and write here, and which rule of the calling convention must the routine keep around it?",
+   "answer": "The instruction reads t1 and t3 and does not write to any general-purpose register. If they are equal, it branches to booth_shift and skips the arithmetic operation because the Booth encoding 111 represents zero. Both t1 and t3 are caller-saved registers. The routine must preserve s0 through s11 and restore sp to its original value."
+  },
+  {
+   "file": "software/programs/quiz-sine/routines.S",
+   "line": 68,
+   "exercise": null,
+   "quote": "    call quiz_mulq15",
+   "prompt": "Which registers does this instruction read and write here, and which rule of the calling convention must the routine keep around it?",
+   "answer": "The call to quiz_mulq15 passes two arguments through a0 and a1 and writes the return address to ra. The multiplication result is returned in a0. Since the call overwrites ra, quiz_sinq must save and restore its original return address. It must also preserve s0 and s1 and restore sp before returning."
+  }
+ ],
+ "answered_at": "2026-12-16T19:13:08+0800"
+}
