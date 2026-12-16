@@ -3,39 +3,29 @@
  "student": "P76151068",
  "email": "153204135+JackChang92318@users.noreply.github.com",
  "head": "da16153b18c73b2a76ad4e33d75b9072da988128",
- "base": "cac8a96ce4a35c8754f85b6d3858fe428bfb78c3",
+ "base": "86b0412460ba7a3c8300f34ae408cbaa459f8fc8",
  "upstream": "f6c3ecaace1e825b2f5c93c25f03b35ae5e1f594",
  "files": [
-  "1-single-cycle/src/main/scala/mycpu/singlecycle/CPU.scala",
-  "1-single-cycle/src/main/scala/mycpu/singlecycle/DataBus.scala",
-  "1-single-cycle/src/main/scala/mycpu/singlecycle/Execute.scala",
-  "1-single-cycle/src/main/scala/mycpu/singlecycle/InstructionDecode.scala",
-  "1-single-cycle/src/main/scala/mycpu/singlecycle/InstructionFetch.scala",
-  "1-single-cycle/src/main/scala/mycpu/singlecycle/MemoryAccess.scala",
-  "1-single-cycle/src/main/scala/mycpu/singlecycle/WriteBack.scala",
-  "software/programs/quiz-arith/routines.S",
-  "software/programs/quiz-enc/routines.S",
-  "software/programs/quiz-nn/routines.S",
-  "software/programs/quiz-sine/routines.S"
+  "software/programs/quiz-enc/routines.S"
  ],
- "change_sha256": "aafe647f4402add72fcb50c8db7f6fa2fae07a625ce5c1d1531da0d01878e11f",
+ "change_sha256": "94a61b49e3c92ff833f08a0620842839553891eda7aab154907664565c49e077",
  "questions": [
   {
-   "file": "software/programs/quiz-sine/routines.S",
-   "line": 23,
+   "file": "software/programs/quiz-enc/routines.S",
+   "line": 40,
    "exercise": null,
-   "quote": "    srli a0, a0, 16",
+   "quote": "    slli t0, t0, 25",
    "prompt": "Which registers does this instruction read and write here, and which rule of the calling convention must the routine keep around it?",
-   "answer": "In quiz_f32_to_bf16, this instruction reads from a0 and writes the result back to a0 after a logical right shift of 16 bits. According to the calling convention, a0 is a caller-saved register and is used to return the BF16 result. The routine must preserve s0 through s11 and the stack pointer."
+   "answer": "In quiz_mk_s, this instruction reads from t0 and writes the result back to t0 after a logical left shift of 25 bits. It places the upper seven bits of the immediate into bits 31 through 25 of the S-type instruction. According to the calling convention, t0 is a caller-saved register, so the routine does not need to restore its original value. The routine must preserve s0 through s11 and the stack pointer."
   },
   {
-   "file": "software/programs/quiz-arith/routines.S",
-   "line": 78,
+   "file": "software/programs/quiz-enc/routines.S",
+   "line": 79,
    "exercise": null,
-   "quote": "    li t1, 0x40000000",
+   "quote": "    andi t0, t0, 0x3FF",
    "prompt": "Which registers does this instruction read and write here, and which rule of the calling convention must the routine keep around it?",
-   "answer": "In quiz_isqrt, this instruction does not read any source register. It loads the immediate value 0x40000000 into t1. According to the calling convention, t1 is a caller-saved register, so the routine does not need to restore its original value. The routine must preserve s0 through s11 and the stack pointer (sp)."
+   "answer": "In quiz_mk_j, this instruction reads from t0 and writes the result back to t0 after performing a bitwise AND with 0x3FF. It extracts bits 10 through 1 of the original offset for the J-type instruction. According to the calling convention, t0 is a caller-saved register, so the routine does not need to restore its original value. The routine must preserve s0 through s11 and the stack pointer."
   }
  ],
- "answered_at": "2026-12-17T02:21:36+0800"
+ "answered_at": "2026-12-17T02:27:16+0800"
 }
