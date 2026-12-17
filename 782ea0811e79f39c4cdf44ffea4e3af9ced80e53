@@ -1,0 +1,32 @@
+{
+ "schema": 2,
+ "student": "P76151068",
+ "email": "153204135+JackChang92318@users.noreply.github.com",
+ "head": "782ea0811e79f39c4cdf44ffea4e3af9ced80e53",
+ "base": "da16153b18c73b2a76ad4e33d75b9072da988128",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "2-rv32im/src/main/scala/mycpu/rv32im/Decode.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Multiplier.scala"
+ ],
+ "change_sha256": "fc2fbaa5a92a68277d0da1c3723f351c28cae34a9dbaf37e4d0569cc0ccf237a",
+ "questions": [
+  {
+   "file": "2-rv32im/src/main/scala/mycpu/rv32im/Decode.scala",
+   "line": 181,
+   "exercise": "2.1",
+   "quote": "      Kind.Ecall  -> alu.copy(ecall = true),",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "This line creates the control row for Kind.Ecall by preserving the fields in alu and setting ecall to true. The decode table's EcallField reads this flag. During the cycle when an ECALL instruction is decoded and completes, ctrl.ecall is passed to decode.io.decoded.ecall. CPU.haltCause reads it as d.ecall and selects HaltCause.Ecall, preventing the instruction from committing architectural state changes."
+  },
+  {
+   "file": "2-rv32im/src/main/scala/mycpu/rv32im/Multiplier.scala",
+   "line": 42,
+   "exercise": "2.2",
+   "quote": "  val b_signed = io.op === MulOp.Mulh",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "This line makes b_signed true only for MULH, where operand b is interpreted as signed. The b_ext signal reads b_signed to choose whether the extra top bit copies io.b(31) or is zero. This combinational value matters during the cycle when the multiplication instruction executes, allowing the shared signed multiplier to interpret b correctly."
+  }
+ ],
+ "answered_at": "2026-12-17T22:22:51+0800"
+}
