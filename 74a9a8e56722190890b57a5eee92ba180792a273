@@ -1,0 +1,32 @@
+{
+ "schema": 2,
+ "student": "P76151068",
+ "email": "153204135+JackChang92318@users.noreply.github.com",
+ "head": "74a9a8e56722190890b57a5eee92ba180792a273",
+ "base": "782ea0811e79f39c4cdf44ffea4e3af9ced80e53",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "2-rv32im/src/main/scala/mycpu/rv32im/Divider.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Execute.scala"
+ ],
+ "change_sha256": "192d8922f08ebff55080460fc534a26dc7d37eaaeb464761a1e76a93a2798e16",
+ "questions": [
+  {
+   "file": "2-rv32im/src/main/scala/mycpu/rv32im/Divider.scala",
+   "line": 137,
+   "exercise": "2.4",
+   "quote": "      (divisor === \"hffffffff\".U(32.W))",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "For signed DIV with dividend 0x80000000 and divisor 0xffffffff, this comparison produces true. Together with is_signed and the quotient comparison, it makes overflow true and selects the special-case result 0x80000000. If this comparison incorrectly produces false, the divider follows the normal iteration path. DivSpec's corner-case test then fails because it expects a response after one cycle, but the divider responds after 34 or 66 cycles."
+  },
+  {
+   "file": "2-rv32im/src/main/scala/mycpu/rv32im/Execute.scala",
+   "line": 102,
+   "exercise": "2.6",
+   "quote": "  io.done := !io.m.div || divider.io.resp.valid",
+   "prompt": "Why is it written this way and not in a similar way (another operator, width, condition or order)? What would go wrong with the other one?",
+   "answer": "The OR makes io.done true immediately for a non-division instruction. For a division, io.m.div is true, so io.done follows divider.io.resp.valid and becomes true only when the result is available. Using divider.io.req.ready instead would report completion while the divider is idle and accepting the request. CPU completes could then become true too early, advancing the PC and writing an invalid result. Using AND would also block ordinary instructions when no divider response is present."
+  }
+ ],
+ "answered_at": "2026-12-18T20:49:35+0800"
+}
