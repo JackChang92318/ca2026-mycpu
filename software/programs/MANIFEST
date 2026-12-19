@@ -46,3 +46,4 @@ quiz-nn    user     T1
 quiz-enc   user     T1
 
 irqdiv privileged T3
+ownperf privileged T3
