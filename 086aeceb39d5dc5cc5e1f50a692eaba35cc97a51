@@ -1,0 +1,33 @@
+{
+ "schema": 2,
+ "student": "P76151068",
+ "email": "153204135+JackChang92318@users.noreply.github.com",
+ "head": "086aeceb39d5dc5cc5e1f50a692eaba35cc97a51",
+ "base": "74a9a8e56722190890b57a5eee92ba180792a273",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "3-csr-trap/src/main/scala/mycpu/csrtrap/CPU.scala",
+  "3-csr-trap/src/main/scala/mycpu/csrtrap/Clint.scala",
+  "3-csr-trap/src/main/scala/mycpu/csrtrap/CsrFile.scala"
+ ],
+ "change_sha256": "a21881566a66695fde76725778c041f808f8957ec446ec268e7c03f6f8894720",
+ "questions": [
+  {
+   "file": "3-csr-trap/src/main/scala/mycpu/csrtrap/CsrFile.scala",
+   "line": 401,
+   "exercise": "3.2",
+   "quote": "    mstatus_mie  := mstatus_mpie",
+   "prompt": "Why is it written this way and not in a similar way (another operator, width, condition or order)? What would go wrong with the other one?",
+   "answer": "When mret_taken is true, this assignment restores mstatus_mie from the interrupt-enable value saved in mstatus_mpie before trap entry. Forcing mstatus_mie to true would incorrectly enable interrupts if they were previously disabled. Both registers update at the clock edge, so this line reads the old mstatus_mpie value even though the next line sets mstatus_mpie to true. The assignment must remain conditional on mret_taken so ordinary instructions do not restore the saved state."
+  },
+  {
+   "file": "3-csr-trap/src/main/scala/mycpu/csrtrap/Clint.scala",
+   "line": 96,
+   "exercise": "3.6",
+   "quote": "  when(write && at(MtimecmpLo)) {",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "For example, with req.valid=true, wstrb=0xF, address=0x02004000 and wdata=0x12345678, write and at(MtimecmpLo) are both true. Starting from the reset value, mtimecmp becomes 0xffffffff12345678 at the next clock edge, preserving its upper half. If the condition checked MtimecmpHi instead, this low-half store would be ignored. ClintSpec’s test “should write the halves of mtimecmp independently” would fail because reading back the low half would return the old value."
+  }
+ ],
+ "answered_at": "2026-12-19T22:16:41+0800"
+}
