@@ -1,0 +1,35 @@
+{
+ "schema": 2,
+ "student": "P76151068",
+ "email": "153204135+JackChang92318@users.noreply.github.com",
+ "head": "011037a96142544f6d24f65c14c5ac33571c38e4",
+ "base": "05ea74d5f4b54bd5e5c2fc6fc3fd3dacdd58304e",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteChecker.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteMaster.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteSlave.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteXbar.scala",
+  "5-soc/src/main/scala/mycpu/soc/Vga.scala"
+ ],
+ "change_sha256": "bf1b5bdc84d3a91ead508df3b11bbac77eca34b94a67b7e06ef4b350eeaa7288",
+ "questions": [
+  {
+   "file": "5-soc/src/main/scala/mycpu/soc/Axi4LiteXbar.scala",
+   "line": 138,
+   "exercise": "5.3",
+   "quote": "    (aw_none || Mux1H(aw_hit, io.slaves.map(_.aw.ready)))",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "This expression decides whether the destination can accept the write address. If aw_none is true, the crossbar accepts the address locally and later returns DECERR. Otherwise, Mux1H selects the AWREADY of the slave identified by aw_hit.It matters in the current AW handshake cycle. io.master.aw.ready reads this expression together with aw_open. When AWVALID and AWREADY are both high at the clock edge, the address transfer completes."
+  },
+  {
+   "file": "5-soc/src/main/scala/mycpu/soc/Vga.scala",
+   "line": 227,
+   "exercise": "5.7",
+   "quote": "  val lane = fb_x(log2Ceil(PixelsPerWord) - 1, 0)",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "This line selects one of eight pixel lanes within the framebuffer word using the low three bits of fb_x; pixel_lane captures it on a clock edge with tick high so the following pixel stage can select the correct palette index."
+  }
+ ],
+ "answered_at": "2026-12-20T18:16:11+0800"
+}
