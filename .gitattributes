@@ -13,3 +13,4 @@ expected.txt whitespace=-blank-at-eof,-trailing-space
 /web/examples/**/uart.bin binary
 
 /notes/t5-q2-waveform.webp binary
+/notes/t5-q3-waveform.webp binary
