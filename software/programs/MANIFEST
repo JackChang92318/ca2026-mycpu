@@ -48,3 +48,4 @@ quiz-enc   user     T1
 irqdiv privileged T3
 ownperf privileged T3
 hazq2 user T4
+csrq3 privileged T4
