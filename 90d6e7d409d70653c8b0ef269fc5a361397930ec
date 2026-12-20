@@ -1,0 +1,33 @@
+{
+ "schema": 2,
+ "student": "P76151068",
+ "email": "153204135+JackChang92318@users.noreply.github.com",
+ "head": "90d6e7d409d70653c8b0ef269fc5a361397930ec",
+ "base": "086aeceb39d5dc5cc5e1f50a692eaba35cc97a51",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "4-pipeline/src/main/scala/mycpu/pipeline/CPU.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Hazard.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Stage.scala"
+ ],
+ "change_sha256": "f2e11b41fd72121138e274ccf036af2156900cf68385364736cd1ac630027296",
+ "questions": [
+  {
+   "file": "4-pipeline/src/main/scala/mycpu/pipeline/Stage.scala",
+   "line": 65,
+   "exercise": "4.1",
+   "quote": "      r.bubble := flushEvent",
+   "prompt": "Why is it written this way and not in a similar way (another operator, width, condition or order)? What would go wrong with the other one?",
+   "answer": "The assignment r.bubble := flushEvent overrides the bubble value assigned by r := empty. The empty slot uses resetEvent, but a flush must record a flush bubble so the performance counters identify its cause correctly. If these assignments were reversed, r := empty would overwrite flushEvent with resetEvent, incorrectly counting the lost cycle as Other. The flush branch also takes priority over enable, so a canceled instruction cannot survive a stall."
+  },
+  {
+   "file": "4-pipeline/src/main/scala/mycpu/pipeline/Hazard.scala",
+   "line": 80,
+   "exercise": "4.2",
+   "quote": "  io.stall := io.id.valid && (variant match {",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "This line decides whether a valid instruction in ID must wait because an operand cannot reach the stage where its variant needs it. The io.id.valid condition prevents an empty ID slot from causing a stall. The value matters in the current cycle, before the next clock edge. In CPU.scala, id_issue reads hazard.io.stall: when it is true, id_issue is false, so the instruction stays in ID instead of entering EX."
+  }
+ ],
+ "answered_at": "2026-12-20T12:17:13+0800"
+}
