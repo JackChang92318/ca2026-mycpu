@@ -1,0 +1,34 @@
+{
+ "schema": 2,
+ "student": "P76151068",
+ "email": "153204135+JackChang92318@users.noreply.github.com",
+ "head": "05ea74d5f4b54bd5e5c2fc6fc3fd3dacdd58304e",
+ "base": "d17c1b0cdbcb791ca0027e93fac7f82844501b65",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/DataBus.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/MemoryAccess.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/CPU.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Fetch.scala"
+ ],
+ "change_sha256": "07eb2cd8ae60d10c371d318b255e30845f5a86fc0d388e7383a2cf5267d56724",
+ "questions": [
+  {
+   "file": "4-pipeline/src/main/scala/mycpu/pipeline/CPU.scala",
+   "line": 544,
+   "exercise": "4.3",
+   "quote": "  flush.io.redirect := ex_redirect",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "For example, in the Forward variant, an unconditional taken branch such as beq zero, zero, target has ex_redirect=true when it can leave EX and no older trap or mret overrides it. This line then drives flush.io.redirect=true, causing flushIfId and flushIdEx to cancel the two younger instructions while preserving the branch itself.If this input were always false, HazardSpec's taken-branch case would fail because it expects two flush bubbles. Younger instructions on the wrong path could also execute instead of being canceled."
+  },
+  {
+   "file": "4-pipeline/src/main/scala/mycpu/pipeline/Fetch.scala",
+   "line": 98,
+   "exercise": "4.8",
+   "quote": "    dropping := in_flight",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "Suppose flush=true, outstanding=2, req.fire=true and resp.valid=false. Then in_flight is 3, so this assignment sets dropping to 3 at the next clock edge. All three requests belong to the old path, including the one accepted during the redirect cycle.If dropping were set to zero, those stale responses would enter the instruction queue and be labeled with PCs from the new path. LatencySpec's redirect tests with instruction-memory wait states would then fail when execution disagrees with the golden model. Its fence.i test could also execute an old instruction instead of the updated one."
+  }
+ ],
+ "answered_at": "2026-12-20T14:41:55+0800"
+}
